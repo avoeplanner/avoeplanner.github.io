@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Avoé Planner</title>
+    <title>Avoé Outfit Planner · Digital Wardrobe &amp; Daily Looks</title>
+    <meta name="description" content="Get daily outfit ideas from your own clothes, plan seven days and track what you wear with Avoé for iPhone and Android.">
 
     <link rel="icon" type="image/png" href="icon.png" />
     <link rel="apple-touch-icon" href="icon.png" />
@@ -22,15 +23,25 @@
       const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 
       const appStoreUrl =
-        "https://apps.apple.com/in/app/avo%C3%A9-planner/id6753903401";
+        "https://apps.apple.com/app/apple-store/id6753903401";
+      const appleProviderToken = "128211268";
       const playStoreUrl =
         "https://play.google.com/store/apps/details?id=io.avoeplanner.starter";
 
+      const source = new URLSearchParams(location.search).get('ref');
+      const campaign = ['story', 'vote', 'invite'].includes(source) ? source : 'website';
+
+      const iosHref =
+        appStoreUrl + "?pt=" + appleProviderToken + "&ct=" + campaign + "&mt=8";
+      const androidHref =
+        playStoreUrl +
+        "&referrer=" +
+        encodeURIComponent(
+          "utm_source=avoe&utm_medium=share&utm_campaign=" + campaign
+        );
+
       // Determine which URL to use based on platform
-      let primaryStoreUrl = appStoreUrl;
-      if (isAndroid) {
-        primaryStoreUrl = playStoreUrl;
-      }
+      const primaryStoreUrl = isAndroid ? androidHref : iosHref;
 
       // Update all download links when page loads
       document.addEventListener("DOMContentLoaded", function () {
@@ -38,6 +49,21 @@
         downloadButtons.forEach((button) => {
           button.href = primaryStoreUrl;
         });
+
+        const iosBtn = document.getElementById("hero-ios-btn");
+        const androidBtn = document.getElementById("hero-android-btn");
+        if (!iosBtn || !androidBtn) return;
+
+        iosBtn.href = iosHref;
+        androidBtn.href = androidHref;
+
+        if (isAndroid) {
+          iosBtn.hidden = true;
+          androidBtn.classList.remove("btn-outline");
+          androidBtn.classList.add("btn-primary");
+        } else if (isIOS) {
+          androidBtn.hidden = true;
+        }
       });
     </script>
     <div class="page">
@@ -68,21 +94,51 @@
           <small>Your wardrobe, organised</small>
           <h1>Plan outfits from<br />what you already own</h1>
           <p>
-            Store your wardrobe digitally, build outfits, and plan your week
-            without the daily “what should I wear?” stress.
+            Get a daily look from your own wardrobe, plan the next seven days
+            and see what you actually wore in a monthly calendar.
           </p>
 
           <div class="hero-actions">
-            <button class="btn-primary">
-              <a
-                href="https://apps.apple.com/in/app/avo%C3%A9-planner/id6753903401"
-                target="_blank"
-                class="download-button"
-                style="color: inherit; text-decoration: none; font-size: 12px"
+            <a
+              id="hero-ios-btn"
+              href="https://apps.apple.com/in/app/avo%C3%A9-planner/id6753903401"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary store-btn"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
               >
-                <span>Get Avoé Planner</span>
-              </a>
-            </button>
+                <path
+                  d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.07-.52 2.71-1.3z"
+                />
+              </svg>
+              <span>Get it on iPhone</span>
+            </a>
+            <a
+              id="hero-android-btn"
+              href="https://play.google.com/store/apps/details?id=io.avoeplanner.starter"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline store-btn"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.995.609-1.335zm11.24 11.243l2.684 2.684-11.27 6.453 8.586-9.137zm3.741-2.141l2.536 1.452c.784.449.784 1.583 0 2.032l-2.536 1.452-2.947-2.947 2.947-2.989zM6.263 1.806l11.27 6.453-2.684 2.684-8.586-9.137z"
+                />
+              </svg>
+              <span>Get it on Google Play</span>
+            </a>
           </div>
         </div>
 
@@ -151,38 +207,82 @@
       <div class="footer-inner">
         <span>© 2026 Avoé Planner</span>
         <div class="footer-links">
-          <a
-            href="privacy-policy.html"
-            style="
-              color: inherit;
-              text-decoration: none;
-              margin-right: 16px;
-              font-size: 12px;
-            "
-            class="nav-links"
-            >Privacy Policy</a
+          <a href="privacy-policy.html" class="nav-links">Privacy Policy</a>
+          <a href="terms.html">Terms & Conditions</a>
+          <a href="mailto:avoeplanner@gmail.com" class="footer-email"
+            >Contact us</a
           >
-          <a
-            href="terms.html"
-            style="
-              color: inherit;
-              text-decoration: none;
-              margin-right: 16px;
-              font-size: 12px;
-            "
-            >Terms & Conditions</a
-          >
-          <a
-            href="mailto:avoeplanner@gmail.com"
-            style="
-              color: inherit;
-              text-decoration: none;
-              margin-right: 16px;
-              font-size: 12px;
-            "
-            class="footer-email"
-            >Write to us →</a
-          >
+          <span class="footer-divider" aria-hidden="true"></span>
+          <div class="footer-socials" aria-label="Social links">
+            <a
+              href="https://www.instagram.com/avoeplanner/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn social-instagram"
+              aria-label="Avoé Planner on Instagram"
+              title="Instagram"
+            >
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id="ig-grad"
+                    x1="0%"
+                    y1="100%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stop-color="#f58529" />
+                    <stop offset="50%" stop-color="#dd2a7b" />
+                    <stop offset="100%" stop-color="#8134af" />
+                  </linearGradient>
+                </defs>
+                <rect
+                  x="2"
+                  y="2"
+                  width="20"
+                  height="20"
+                  rx="5.5"
+                  ry="5.5"
+                  stroke="url(#ig-grad)"
+                  stroke-width="2"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4"
+                  stroke="url(#ig-grad)"
+                  stroke-width="2"
+                />
+                <circle cx="17.5" cy="6.5" r="1.2" fill="#dd2a7b" />
+              </svg>
+            </a>
+            <a
+              href="https://www.pinterest.com/avoeplanner/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn social-pinterest"
+              aria-label="Avoé Planner on Pinterest"
+              title="Pinterest"
+            >
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.546 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.176-4.068-2.845 0-4.516 2.135-4.516 4.34 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z"
+                ></path>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
